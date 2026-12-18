@@ -1,0 +1,26 @@
+
+# Project identification
+name: sales_pipeline_health_analytics
+version: '1.0.0'
+config-version: 2
+
+# Database connection profile
+profile: sales_pipeline_health_analytics
+
+# Supported dbt version range
+require-dbt-version:
+  - ">=1.12.0"
+  - "<2.0.0"
+
+# Project resource directories
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Directories cleaned by dbt clean
+clean-targets:
+  - "target"
+  - "dbt_packages"
