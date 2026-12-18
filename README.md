@@ -129,3 +129,31 @@ Installation instructions, environment configuration, model execution commands, 
 
 **Project:** Sales Pipeline Health & Follow-up Analytics  
 **Focus:** Analytics Engineering | dbt | SQL | Data Quality | Semantic Metrics | Business Intelligence
+
+
+## Development Workflow
+
+This project uses Git and GitHub for version control and collaborative development.
+
+The development workflow follows these principles:
+
+1. Keep `main` as the stable project branch.
+2. Create feature branches for individual development tasks.
+3. Review changes before committing.
+4. Use descriptive commit messages.
+5. Push feature branches to GitHub.
+6. Merge completed and reviewed changes into `main`.
+
+### Git Commands
+
+| Command | Purpose |
+|---|---|
+| `git status` | Review working directory changes |
+| `git branch` | List local branches |
+| `git switch -c branch-name` | Create and switch to a feature branch |
+| `git add filename` | Stage selected changes |
+| `git commit -m "message"` | Save a local commit |
+| `git push -u origin branch-name` | Publish a feature branch |
+| `git pull` | Retrieve and integrate remote changes |
+
+Each development milestone will be tracked through meaningful Git commits.
