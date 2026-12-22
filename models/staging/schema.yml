@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_crm_opportunities
+    description: "Staging model for CRM opportunities."
+    columns:
+      - name: opportunity_id
+        description: "Unique identifier for each opportunity."
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_crm_tasks
+    description: "Staging model for CRM tasks."
+    columns:
+      - name: task_id
+        description: "Unique identifier for each task."
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_opportunity_stage_history
+    description: "Staging model for opportunity stage changes."
+    columns:
+      - name: stage_event_id
+        description: "Unique identifier for each stage-history event."
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_sales_people
+    description: "Staging model for salesperson and employee information."
+    columns:
+      - name: employee_id
+        description: "Unique identifier for each employee."
+        data_tests:
+          - not_null
+          - unique

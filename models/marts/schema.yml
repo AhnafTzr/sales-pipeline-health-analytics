@@ -1,0 +1,170 @@
+
+version: 2
+
+models:
+  - name: fct_sales_pipeline_health
+    description: >
+      Final sales pipeline health mart.
+      Grain: one row per opportunity.
+      Reporting date assumption: 2026-08-20.
+
+    semantic_model:
+      enabled: true
+
+    agg_time_dimension: created_at
+
+    columns:
+      - name: opportunity_id
+        description: "Unique identifier for each opportunity."
+        entity:
+          type: primary
+          name: opportunity
+        data_tests:
+          - not_null
+          - unique
+
+      - name: opportunity_name
+        description: "Name of the sales opportunity."
+
+      - name: amount
+        description: "Opportunity amount. Original null values are preserved."
+
+      - name: created_at
+        description: "Opportunity creation timestamp."
+        granularity: day
+        dimension:
+          type: time
+
+      - name: owner_name
+        description: "Name of the assigned salesperson."
+        dimension:
+          type: categorical
+
+      - name: owner_role
+        description: "Role of the assigned salesperson."
+        dimension:
+          type: categorical
+
+      - name: owner_active_status
+        description: "Whether the assigned salesperson is active."
+        dimension:
+          type: categorical
+
+      - name: team_lead
+        description: "Team lead responsible for the salesperson."
+        dimension:
+          type: categorical
+
+      - name: latest_stage
+        description: "Most recent recorded sales stage."
+        dimension:
+          type: categorical
+
+      - name: pipeline_category
+        description: "Derived pipeline category."
+        dimension:
+          type: categorical
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'on_hold', 'won', 'lost', 'unknown']
+
+      - name: latest_stage_change_at
+        description: "Timestamp of the latest recorded stage change."
+
+      - name: days_in_current_stage
+        description: "Calendar days since the latest stage change."
+
+      - name: is_eligible
+        description: "Whether the opportunity qualifies for the active pipeline."
+        dimension:
+          type: categorical
+
+      - name: is_stale
+        description: "Whether the eligible opportunity has remained in its stage for more than 14 calendar days."
+        dimension:
+          type: categorical
+
+      - name: open_task_count
+        description: "Number of tasks whose status is not Completed."
+
+      - name: overdue_task_count
+        description: "Number of open tasks with non-null due dates before 2026-08-20."
+
+      - name: latest_task_activity_at
+        description: "Latest completed task timestamp, or latest task creation timestamp when no completed tasks exist."
+
+      - name: days_since_last_task_activity
+        description: "Calendar days since latest task activity."
+
+      - name: has_recent_follow_up
+        description: "Whether task activity occurred within the previous 14 calendar days, inclusive."
+        dimension:
+          type: categorical
+
+      - name: requires_follow_up
+        description: "Whether an eligible opportunity is stale, has overdue tasks, or lacks recent follow-up."
+        dimension:
+          type: categorical
+
+
+    metrics:
+      - name: eligible_active_pipeline_amount
+        description: >
+          Sum of opportunity amounts for eligible active opportunities.
+          Null amounts are excluded from the sum, not replaced with zero.
+        type: simple
+        agg: sum
+        expr: "case when is_eligible = true then amount else null end"
+
+      - name: stale_pipeline_amount
+        description: >
+          Sum of opportunity amounts for eligible opportunities
+          whose latest stage change was more than 14 calendar days ago.
+          Null amounts are excluded from the sum.
+        type: simple
+        agg: sum
+        expr: "case when is_eligible = true and is_stale = true then amount else null end"
+
+      - name: stale_opportunity_count
+        description: >
+          Distinct count of eligible opportunities classified as stale.
+        type: simple
+        agg: count_distinct
+        expr: "case when is_eligible = true and is_stale = true then opportunity_id else null end"
+
+      - name: overdue_task_opportunity_count
+        description: >
+          Distinct count of eligible opportunities with at least
+          one overdue open task.
+        type: simple
+        agg: count_distinct
+        expr: "case when is_eligible = true and overdue_task_count > 0 then opportunity_id else null end"
+
+      - name: average_eligible_days_in_current_stage
+        description: >
+          Average calendar days spent in the current stage
+          among eligible active opportunities.
+        type: simple
+        agg: average
+        expr: "case when is_eligible = true then days_in_current_stage else null end"
+
+
+  - name: time_spine_daily
+    description: "Daily calendar table for MetricFlow time-based calculations."
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: "Calendar date used as the daily time-spine key."
+        granularity: day
+
+
+metrics:
+  - name: stale_pipeline_rate
+    description: >
+      Stale pipeline amount divided by eligible active pipeline amount.
+      Both numerator and denominator exclude opportunities with null amounts.
+    type: ratio
+    numerator: stale_pipeline_amount
+    denominator: eligible_active_pipeline_amount
