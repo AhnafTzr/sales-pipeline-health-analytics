@@ -1,0 +1,21 @@
+opportunity_id,opportunity_name,amount,created_at,owner_name,owner_role,owner_active_status,team_lead,latest_stage,pipeline_category,latest_stage_change_at,days_in_current_stage,is_eligible,is_stale,open_task_count,overdue_task_count,latest_task_activity_at,days_since_last_task_activity,has_recent_follow_up,requires_follow_up
+OPP-001,Northwind renewal,125000,2026-01-12 09:15:00,Ava Patel,Sales Representative,true,Morgan Lee,Proposal,active,2026-07-20 15:30:00,31,true,true,1,1,2026-08-12 16:30:00,8,true,true
+OPP-002,Contoso expansion,85000,2026-02-03 11:30:00,Noah Kim,Sales Representative,true,Morgan Lee,Qualified,active,2026-08-12 09:00:00,8,true,false,0,0,2026-08-14 14:00:00,6,true,false
+OPP-003,Fabrikam platform,210000,2026-03-18 14:00:00,Mia Garcia,Sales Manager,true,Morgan Lee,Negotiation,active,2026-07-01 12:15:00,50,true,true,1,1,2026-06-19 10:00:00,62,false,true
+OPP-004,Adventure Works pilot,45000,2026-06-01 08:45:00,Liam Chen,Sales Representative,true,Jordan Smith,Qualified,active,2026-08-05 16:20:00,15,true,true,1,0,2026-08-06 08:00:00,14,true,true
+OPP-005,Tailspin license,67000,2026-04-12 10:20:00,Emma Wilson,Sales Representative,true,Jordan Smith,On Hold,on_hold,2026-07-25 11:00:00,26,false,false,0,0,2026-07-29 15:00:00,22,false,false
+OPP-006,Wide World Importers,300000,2026-01-25 16:10:00,Oliver Brown,Sales Manager,true,Jordan Smith,Proposal,active,2026-06-30 09:45:00,51,true,true,2,1,2026-08-10 09:00:00,10,true,true
+OPP-007,Blue Yonder upgrade,92000,2026-05-05 09:00:00,Sophia Davis,Sales Representative,false,Morgan Lee,Negotiation,active,2026-07-18 13:00:00,33,false,false,0,0,2026-07-24 16:00:00,27,false,false
+OPP-008,Proseware discovery,28000,2026-07-11 13:05:00,James Martinez,Sales Development Representative,true,Morgan Lee,Qualified,active,2026-08-10 10:30:00,10,false,false,0,0,2026-08-15 12:00:00,5,true,false
+OPP-009,Woodgrove migration,175000,2026-03-06 15:40:00,Isabella Taylor,Account Executive,true,Jordan Smith,Proposal,active,2026-07-31 14:00:00,20,false,false,1,1,2026-08-01 09:00:00,19,false,false
+OPP-010,Consolidated Messenger,,2026-08-02 12:00:00,Lucas Anderson,Sales Representative,true,Casey Nguyen,Qualified,active,2026-08-03 12:00:00,17,true,true,0,0,2026-08-04 11:00:00,16,false,true
+OPP-011,City Power & Light,110000,2026-06-15 10:00:00,Amelia Thomas,Sales Representative,true,Casey Nguyen,Proposal,active,2026-08-06 09:15:00,14,true,false,1,0,2026-07-16 10:00:00,35,false,true
+OPP-012,Fourth Coffee rollout,76000,2026-04-28 09:30:00,Ethan Jackson,Sales Manager,false,Casey Nguyen,Negotiation,active,2026-07-10 17:00:00,41,false,false,1,1,2026-07-11 10:00:00,40,false,false
+OPP-013,Lucerne Publishing,64000,2026-05-20 11:00:00,,,,,Proposal,active,2026-07-15 10:00:00,36,false,false,1,1,2026-08-01 08:30:00,19,false,false
+OPP-014,Coho Winery upgrade,38000,2026-08-09 14:25:00,Ava Patel,Sales Representative,true,Morgan Lee,New,active,2026-08-09 14:25:00,11,true,false,0,0,2026-08-13 17:00:00,7,true,false
+OPP-015,Graphic Design Institute,52000,2026-02-14 09:10:00,Noah Kim,Sales Representative,true,Morgan Lee,Proposal,active,2026-06-01 10:00:00,80,false,false,1,1,2026-06-02 10:00:00,79,false,false
+OPP-016,Alpine Ski House,145000,2026-01-19 10:40:00,Mia Garcia,Sales Manager,true,Morgan Lee,Closed Won,won,2026-08-01 16:00:00,19,false,false,0,0,2026-08-05 12:00:00,15,false,false
+OPP-017,Humongous Insurance,98000,2026-07-01 13:20:00,Liam Chen,Sales Representative,true,Jordan Smith,Qualified,active,2026-08-19 09:00:00,1,true,false,0,0,2026-08-20 10:30:00,0,true,false
+OPP-018,The Phone Company,41000,2026-07-14 08:00:00,Emma Wilson,Sales Representative,true,Jordan Smith,Closed Lost,lost,2026-08-08 15:00:00,12,false,false,0,0,2026-08-12 14:15:00,8,true,false
+OPP-019,Southridge Video,132000,2026-05-10 11:50:00,Lucas Anderson,Sales Representative,true,Casey Nguyen,Discovery,unknown,2026-07-30 10:00:00,21,false,false,1,1,2026-07-17 13:00:00,34,false,false
+OPP-020,School of Fine Art,59000,2026-06-20 16:05:00,Amelia Thomas,Sales Representative,true,Casey Nguyen,Negotiation,active,2026-08-04 09:30:00,16,true,true,1,1,2026-08-05 10:00:00,15,false,true

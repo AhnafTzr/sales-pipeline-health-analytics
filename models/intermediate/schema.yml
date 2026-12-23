@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_opportunity_latest_stage
+    description: >
+      Selects the latest stage-history event for each opportunity,
+      using changed_at and stage_event_id as deterministic sort keys.
+    columns:
+      - name: opportunity_id
+        description: "Opportunity identifier; one row per opportunity with stage history."
+        data_tests:
+          - not_null
+          - unique
+
+
+  - name: int_opportunity_task_summary
+    description: >
+      Aggregates CRM tasks into one row per opportunity,
+      including open tasks, overdue tasks, and recent activity.
+    columns:
+      - name: opportunity_id
+        description: "Opportunity identifier; one row per opportunity with tasks."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: open_task_count
+        description: "Number of tasks whose status is not Completed."
+
+      - name: overdue_task_count
+        description: "Number of open tasks with due dates before the reporting date."
+
+      - name: latest_task_activity_at
+        description: "Latest completed timestamp, or latest task creation timestamp when no tasks are completed."
+
+      - name: days_since_last_task_activity
+        description: "Calendar days since the latest task activity."
+
+      - name: has_recent_follow_up
+        description: "True when the latest task activity occurred within the last 14 calendar days."
+
+
+  - name: int_opportunity_enriched
+    description: >
+      Combines opportunity, salesperson, latest-stage and task information.
+      Derives pipeline category, eligibility, staleness and follow-up status.
+    columns:
+      - name: opportunity_id
+        description: "Unique identifier for each opportunity."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: pipeline_category
+        description: "Derived classification of the current sales pipeline stage."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'on_hold', 'won', 'lost', 'unknown']
+
+      - name: is_eligible
+        description: "Whether the opportunity qualifies for the active pipeline."
+
+      - name: is_stale
+        description: "Whether the eligible opportunity has remained in its stage for more than 14 calendar days."
+
+      - name: requires_follow_up
+        description: "Whether the eligible opportunity meets at least one follow-up condition."

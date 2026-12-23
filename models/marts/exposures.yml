@@ -1,0 +1,16 @@
+    description: >
+      Two-page interactive Power BI dashboard built for the
+      Sales Pipeline Health & Follow-up Analytics project.
+
+      Executive Overview provides visibility into eligible active
+      pipeline, stale pipeline exposure, stale opportunity counts,
+      pipeline stage duration, and team-lead performance.
+
+      Sales Operations provides an opportunity-level follow-up
+      queue with ownership information, overdue and open task
+      counts, recent activity, and follow-up reasons.
+
+      Team Lead and Pipeline Stage filters are synchronized
+      across both report pages.
+
+      Reporting date assumption: 2026-08-20.
