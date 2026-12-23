@@ -226,6 +226,9 @@ sales-pipeline-health-analytics/
 │   └── Sales_Pipeline_Health_Dashboard.pdf
 │
 ├── docs/                 # Project documentation
+│   ├── business_definitions.md
+│   ├── dashboard_guide.md
+│   ├── data_architecture.md
 │   └── source-audit.md
 │
 ├── logs/                 # Development logs
@@ -310,11 +313,15 @@ The development workflow follows these principles:
 
 ## Project Status
 
-**Current status:** Core analytics engineering implementation and Power BI dashboard development completed.
+**Status:** Completed and published.
 
-The primary fact table, semantic metrics, reporting exports, two-page interactive dashboard, validation, and PDF deliverable have been produced.
+The project includes the dbt analytical models, semantic metrics,
+data-quality tests, dashboard exposure, interactive two-page
+Power BI dashboard, PDF export, reporting dataset, and supporting
+technical documentation.
 
-Final documentation review, repository cleanup, and GitHub delivery preparation remain part of the project completion process.
+The project has been validated using dbt parse and dbt build,
+with all configured data tests passing.
 
 ---
 
